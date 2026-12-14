@@ -41,4 +41,11 @@ def clean_customers(raw, log=None):
                "Boşluqlar və alternativ yazılışlar standartlaşdırıldı.")
     customers["city"] = city
 
+    phone = customers["phone"].str.replace(r"[^0-9]", "", regex=True)
+    phone = "+" + phone.str.replace(r"^0", "994", regex=True)
+    if log is not None:
+        record(log, "Telefon formatı", size, size, customers["phone"].ne(phone).sum(),
+               "Telefonlar +994XXXXXXXXX formasına salındı.")
+    customers["phone"] = phone
     return customers
+
