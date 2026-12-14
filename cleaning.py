@@ -34,4 +34,11 @@ def clean_customers(raw, log=None):
         raw, raw.duplicated("customer_id"), log, "Müştəri dublikatı",
         "Hər customer_id üçün ilk sətir saxlanıldı.",
     )
+    size = len(customers)
+    city = customers["city"].str.normalize("NFC").str.strip().replace(CITY_NAMES)
+    if log is not None:
+        record(log, "Şəhər adı", size, size, customers["city"].ne(city).sum(),
+               "Boşluqlar və alternativ yazılışlar standartlaşdırıldı.")
+    customers["city"] = city
+
     return customers
