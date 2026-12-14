@@ -77,4 +77,7 @@ def clean_orders(raw, log=None, *, max_amount_cents=None):
                          "Tarixə çevrilməyən dəyərlər çıxarıldı.")
     orders = remove_rows(orders, orders["order_date"].gt(pd.Timestamp(AS_OF)), log, "Gələcək tarix",
                          f"{AS_OF:%d.%m.%Y} tarixindən sonrakı sifarişlər çıxarıldı.")
+    if max_amount_cents is not None:
+        orders = remove_rows(orders, orders["amount_cents"].gt(max_amount_cents), log,
+                             "Maksimum məbləğ həddi", "Seçilmiş həddən böyük sifarişlər çıxarıldı.")
     return orders
