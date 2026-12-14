@@ -72,4 +72,7 @@ def clean_orders(raw, log=None, *, max_amount_cents=None):
                          "Generatorun mənfi məbləğ əlavə etdiyi sifarişlər çıxarıldı.")
     orders["amount_cents"] = orders.pop("amount").mul(100).round().astype("int64")
 
+    orders["order_date"] = pd.to_datetime(orders["order_date"], format="%d.%m.%Y", errors="coerce")
+    orders = remove_rows(orders, orders["order_date"].isna(), log, "Etibarsız tarix",
+                         "Tarixə çevrilməyən dəyərlər çıxarıldı.")
     return orders
