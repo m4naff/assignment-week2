@@ -65,4 +65,7 @@ def clean_orders(raw, log=None, *, max_amount_cents=None):
     orders = remove_rows(orders, ~orders["status"].isin(STATUSES), log, "Naməlum status",
                          "Generatorun status siyahısından kənar dəyərlər çıxarıldı.")
 
+    orders["amount"] = pd.to_numeric(orders["amount"], errors="coerce")
+    orders = remove_rows(orders, orders["amount"].isna(), log, "Boş və ya qeyri-rəqəm məbləğ",
+                         "Məbləği məlum olmayan sifarişlər çıxarıldı.")
     return orders
