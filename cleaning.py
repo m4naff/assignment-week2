@@ -57,4 +57,12 @@ def clean_orders(raw, log=None, *, max_amount_cents=None):
         raw, raw.duplicated("order_id"), log, "Sifariş dublikatı",
         "Hər order_id üçün ilk sətir saxlanıldı.",
     )
+    status = orders["status"].str.strip().str.lower()
+    if log is not None:
+        record(log, "Status formatı", len(orders), len(orders), orders["status"].ne(status).sum(),
+               "Status dəyərləri kiçik hərflərə çevrildi və boşluqlar təmizləndi.")
+    orders["status"] = status
+    orders = remove_rows(orders, ~orders["status"].isin(STATUSES), log, "Naməlum status",
+                         "Generatorun status siyahısından kənar dəyərlər çıxarıldı.")
+
     return orders
