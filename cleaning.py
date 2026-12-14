@@ -1,0 +1,37 @@
+"""Pandas ilə təmizləmə qaydaları və sətir səviyyəsində audit."""
+
+from datetime import date
+
+import pandas as pd
+
+
+AS_OF = date(2026, 12, 31)
+STATUSES = ("completed", "cancelled", "new")
+CITY_NAMES = {
+    "BAKU": "Bakı",
+    "baki": "Bakı",
+    "Gence": "Gəncə",
+    "GANJA": "Gəncə",
+    "Sumgait": "Sumqayıt",
+    "Lankaran": "Lənkəran",
+}
+LOG_COLUMNS = ("addım", "əvvəl_sətir", "sonra_sətir", "təsir_edən_sətir", "səbəb")
+
+
+def record(log, step, before, after, affected, reason):
+    if log is not None:
+        log.append((step, before, after, affected, reason))
+
+
+def remove_rows(frame, rejected, log, step, reason):
+    kept = frame.loc[~rejected].copy()
+    record(log, step, len(frame), len(kept), len(frame) - len(kept), reason)
+    return kept
+
+
+def clean_customers(raw, log=None):
+    customers = remove_rows(
+        raw, raw.duplicated("customer_id"), log, "Müştəri dublikatı",
+        "Hər customer_id üçün ilk sətir saxlanıldı.",
+    )
+    return customers
