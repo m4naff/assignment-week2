@@ -51,3 +51,10 @@ def clean_customers(raw, log=None):
     customers["phone"] = phone
     return customers
 
+
+def clean_orders(raw, log=None, *, max_amount_cents=None):
+    orders = remove_rows(
+        raw, raw.duplicated("order_id"), log, "Sifariş dublikatı",
+        "Hər order_id üçün ilk sətir saxlanıldı.",
+    )
+    return orders
