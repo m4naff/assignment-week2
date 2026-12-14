@@ -1,0 +1,13 @@
+addım,əvvəl_sətir,sonra_sətir,təsir_edən_sətir,səbəb
+Müştəri dublikatı,2233,2217,16,Hər customer_id üçün ilk sətir saxlanıldı.
+Şəhər adı,2217,2217,1365,Boşluqlar və alternativ yazılışlar standartlaşdırıldı.
+Telefon formatı,2217,2217,2217,Telefonlar +994XXXXXXXXX formasına salındı.
+Boş e-poçt,2217,2217,82,Real ünvanı çıxarmaq mümkün olmadığı üçün boş dəyər saxlanıldı.
+Sifariş dublikatı,61566,61217,349,Hər order_id üçün ilk sətir saxlanıldı.
+Status formatı,61217,61217,15383,Status dəyərləri kiçik hərflərə çevrildi və boşluqlar təmizləndi.
+Naməlum status,61217,61217,0,Generatorun status siyahısından kənar dəyərlər çıxarıldı.
+Boş və ya qeyri-rəqəm məbləğ,61217,61064,153,Məbləği məlum olmayan sifarişlər çıxarıldı.
+Mənfi məbləğ,61064,60749,315,Generatorun mənfi məbləğ əlavə etdiyi sifarişlər çıxarıldı.
+Etibarsız tarix,60749,60749,0,Tarixə çevrilməyən dəyərlər çıxarıldı.
+Gələcək tarix,60749,60633,116,31.12.2026 tarixindən sonrakı sifarişlər çıxarıldı.
+Müştərisi tapılmayan sifariş,60633,59803,830,Müştəri və şəhər təsdiqlənmədiyi üçün analitikadan çıxarıldı.
