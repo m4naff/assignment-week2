@@ -68,4 +68,8 @@ def clean_orders(raw, log=None, *, max_amount_cents=None):
     orders["amount"] = pd.to_numeric(orders["amount"], errors="coerce")
     orders = remove_rows(orders, orders["amount"].isna(), log, "Boş və ya qeyri-rəqəm məbləğ",
                          "Məbləği məlum olmayan sifarişlər çıxarıldı.")
+    orders = remove_rows(orders, orders["amount"].lt(0), log, "Mənfi məbləğ",
+                         "Generatorun mənfi məbləğ əlavə etdiyi sifarişlər çıxarıldı.")
+    orders["amount_cents"] = orders.pop("amount").mul(100).round().astype("int64")
+
     return orders
