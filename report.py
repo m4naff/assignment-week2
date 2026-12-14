@@ -21,7 +21,7 @@ def table(headers, rows):
     return "\n".join("| " + " | ".join(map(str, row)) + " |" for row in lines)
 
 
-def write_report(sid, raw_orders, raw_customers, customers, joined, gaps, log, pivot, timings, plan):
+def write_report(student_id, sid, raw_orders, raw_customers, customers, joined, gaps, log, pivot, timings, plan):
     affected = {step: count for step, _, _, count, _ in log}
     completed = joined.loc[joined["status"].eq("completed")]
     city_total = pivot.sum(axis=1)
@@ -60,7 +60,7 @@ def write_report(sid, raw_orders, raw_customers, customers, joined, gaps, log, p
     fastest = min(timings, key=lambda name: mean(timings[name]))
     report = f"""# Həftə 2 — Çirkli datanın təmizlənməsi
 
-Tələbə ID-si **{sid}**, qrup **M656a**.
+Tələbə ID-si **{student_id}**, qrup **M656a**. `gen_w2.py` tam ədəd qəbul etdiyi üçün generatora **{sid}** ötürüldü.
 
 ## İlkin tanıma
 
@@ -132,8 +132,8 @@ Bu icrada **{fastest}** daha sürətli oldu. Orta fərq **{abs(pandas_time - pol
 python -m pip install -r requirements.txt
 python gen_w2.py {sid}
 python profile_data.py {sid}
-python solve.py {sid}
-python solve.py {sid} --max-amount {cutoff // 100}.{cutoff % 100:02d}
+python solve.py {student_id}
+python solve.py {student_id} --max-amount {cutoff // 100}.{cutoff % 100:02d}
 ```
 
 Sonuncu əmr yuxarı həddi tətbiq edir və yeni sətir sayını terminalda göstərir. Əsas hesabat və təmizləmə jurnalı əvvəlki qayda ilə qalır.

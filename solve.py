@@ -57,20 +57,25 @@ def verify_join(pandas_result, polars_result):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("sid", type=int)
+    parser.add_argument("student_id", help="Rəqəmli və ya M prefiksli tələbə ID-si.")
     parser.add_argument("--max-amount", type=read_max_amount, help="Saxlanılan maksimum məbləğ.")
     args = parser.parse_args()
+    try:
+        sid = int(args.student_id.removeprefix("M"))
+    except ValueError:
+        parser.error("Tələbə ID-sinin M prefiksindən sonrakı hissəsi tam ədəd olmalıdır.")
 
     log = []
-    raw_orders = read_orders(args.sid)
-    raw_customers = read_customers(args.sid)
+    raw_orders = read_orders(sid)
+    raw_customers = read_customers(sid)
     customers = clean_customers(raw_customers, log)
     orders = clean_orders(raw_orders, log, max_amount_cents=args.max_amount)
     joined = join_orders(orders, customers, log)
     matched_customers = joined["customer_id"].nunique()
     gaps = first_order_gap(joined)
 
-    print(f"Tələbə ID: {args.sid}")
+    print(f"Tələbə ID: {args.student_id}")
+    print(f"Generator ID: {sid}")
     print(f"Müştəri sətirləri: {len(raw_customers)} → {len(customers)}")
     print(f"Sifariş sətirləri: {len(raw_orders)} → {len(orders)} → {len(joined)}")
     print(f"Müştərisi tapılmayan sifarişlər: {len(orders) - len(joined)}")
@@ -80,9 +85,9 @@ def main():
         print(f"Tətbiq edilən maksimum məbləğ: {args.max_amount / 100:.2f}")
         return
 
-    lazy_joined = polars_join(args.sid)
+    lazy_joined = polars_join(sid)
     verify_join(joined, lazy_joined)
-    timings = benchmark(args.sid, args.max_amount)
+    timings = benchmark(sid, args.max_amount)
     print("Pandas və Polars: təmiz sətirlər və pivot dəyərləri eynidir.")
     for library, measurements in timings.items():
         print(f"{library}: orta {mean(measurements) * 1000:.2f} ms")
@@ -91,7 +96,7 @@ def main():
         writer = csv.writer(file)
         writer.writerow(LOG_COLUMNS)
         writer.writerows(log)
-    write_report(args.sid, raw_orders, raw_customers, customers, joined, gaps, log,
+    write_report(args.student_id, sid, raw_orders, raw_customers, customers, joined, gaps, log,
                  revenue_pivot(joined), timings, polars_pivot(lazy_joined).explain(optimized=True))
 
 
