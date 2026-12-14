@@ -93,7 +93,7 @@ def main():
         print(f"{library}: orta {mean(measurements) * 1000:.2f} ms")
 
     with open("cleaning_log.csv", "w", newline="", encoding="utf-8") as file:
-        writer = csv.writer(file)
+        writer = csv.writer(file, lineterminator="\n")
         writer.writerow(LOG_COLUMNS)
         writer.writerows(log)
     write_report(args.student_id, sid, raw_orders, raw_customers, customers, joined, gaps, log,

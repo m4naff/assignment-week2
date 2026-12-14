@@ -58,6 +58,7 @@ def write_report(student_id, sid, raw_orders, raw_customers, customers, joined, 
     customer_not_found = affected["Müştərisi tapılmayan sifariş"]
     pandas_time, polars_time = mean(timings["pandas"]), mean(timings["Polars"])
     fastest = min(timings, key=lambda name: mean(timings[name]))
+    plan = "\n".join(line.rstrip() for line in plan.splitlines())
     report = f"""# Həftə 2 — Çirkli datanın təmizlənməsi
 
 Tələbə ID-si **{student_id}**, qrup **M656a**. `gen_w2.py` tam ədəd qəbul etdiyi üçün generatora **{sid}** ötürüldü.
