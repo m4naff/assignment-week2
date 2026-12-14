@@ -46,6 +46,8 @@ def clean_customers(raw, log=None):
     if log is not None:
         record(log, "Telefon formatı", size, size, customers["phone"].ne(phone).sum(),
                "Telefonlar +994XXXXXXXXX formasına salındı.")
+        record(log, "Boş e-poçt", size, size, customers["email"].isna().sum(),
+               "Real ünvanı çıxarmaq mümkün olmadığı üçün boş dəyər saxlanıldı.")
     customers["phone"] = phone
     return customers
 
